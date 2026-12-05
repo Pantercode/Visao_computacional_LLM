@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leitura facial em tempo real</title>
+    <meta
+      name="description"
+      content="Expressão, direção do olhar e gestos das mãos lidos pela webcam, com análise de cena por IA."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='none' stroke='%238ccfff' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='%238ccfff'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="title">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" />
+          <circle cx="16" cy="16" r="4" class="core" />
+        </svg>
+        <div>
+          <h1>Leitura facial em tempo real</h1>
+          <p>Expressão, olhar e gestos lidos pela webcam. O vídeo é processado no seu navegador.</p>
+        </div>
+      </div>
+      <dl class="status" aria-label="Estado do sistema">
+        <div><dt>Processamento</dt><dd id="stDelegate">aguardando</dd></div>
+        <div><dt>Quadros/s</dt><dd id="fps">0</dd></div>
+        <div><dt>Inferência</dt><dd id="latency">0 ms</dd></div>
+      </dl>
+    </header>
+
+    <main class="layout">
+      <section class="stage" aria-label="Câmera">
+        <div class="viewport">
+          <video id="video" playsinline muted></video>
+          <canvas id="canvas" width="1280" height="720"></canvas>
+
+          <div id="intro" class="intro">
+            <canvas id="hero3d" class="hero3d" aria-hidden="true"></canvas>
+            <h2>Ligue a câmera para começar</h2>
+            <p>
+              Os pontos do rosto e das mãos são calculados no seu computador. Uma foto só vai para a IA quando você
+              pedir uma análise da IA.
+            </p>
+            <button id="start" class="btn primary">Ativar câmera</button>
+            <p id="introStatus" class="hint" role="status"></p>
+          </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Controles">
+          <button class="btn" id="btnCalib" disabled title="Atalho: C">Recalibrar</button>
+          <button class="btn toggle" id="btnHands" disabled aria-pressed="true" title="Atalho: H">Mãos</button>
+          <button class="btn toggle" id="btnVoice" disabled aria-pressed="true" title="Atalho: V">Voz</button>
+          <button class="btn" id="btnRec" disabled title="Atalho: R"><span class="rec-dot"></span><span id="recLabel">Gravar</span></button>
+          <button class="btn" id="btnShot" disabled title="Atalho: F">Foto</button>
+          <span class="grow"></span>
+          <button class="btn toggle" id="btnAuto" disabled aria-pressed="true" title="Atalho: A">Identificar ao mostrar</button>
+          <button class="btn" id="btnIdentify" disabled title="Atalho: I">Identificar objetos</button>
+          <button class="btn primary" id="btnAi" disabled title="Atalho: espaço">Analisar cena</button>
+        </div>
+
+        <section class="log" aria-label="Registro de eventos">
+          <h2>Registro</h2>
+          <ol id="log"></ol>
+        </section>
+      </section>
+
+      <aside class="readouts" aria-label="Leituras">
+        <section class="block">
+          <header class="block-head">
+            <h2>Expressão</h2>
+            <span class="value-lg" id="emoLabel">Sem rosto</span>
+          </header>
+          <canvas id="timeline" class="timeline" height="72" aria-hidden="true"></canvas>
+          <ul class="legend" id="legend"></ul>
+        </section>
+
+        <section class="block pose">
+          <header class="block-head">
+            <h2>Olhar</h2>
+            <span class="value-lg" id="dirLabel">—</span>
+          </header>
+          <div class="pose-grid">
+            <canvas id="reticle" class="reticle" width="120" height="120" aria-hidden="true"></canvas>
+            <dl class="rows">
+              <div><dt>Giro</dt><dd id="yaw">—</dd></div>
+              <div><dt>Elevação</dt><dd id="pitch">—</dd></div>
+              <div><dt>Inclinação</dt><dd id="roll">—</dd></div>
+              <div><dt>Olhos</dt><dd id="eyeDir">—</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="block">
+          <header class="block-head"><h2>Corpo e atenção</h2></header>
+          <dl class="rows two">
+            <div><dt>Piscadas</dt><dd id="blinks">0</dd></div>
+            <div><dt>Por minuto</dt><dd id="bpm">—</dd></div>
+            <div><dt>Mãos</dt><dd id="hands">0</dd></div>
+            <div><dt>Gesto</dt><dd id="gesture">—</dd></div>
+            <div><dt>Boca</dt><dd id="mouth">—</dd></div>
+            <div><dt>Atenção</dt><dd id="attention">—</dd></div>
+            <div><dt>Rostos</dt><dd id="faces">0</dd></div>
+            <div><dt>Estado</dt><dd id="alert">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="block">
+          <header class="block-head"><h2>Objetos à vista</h2></header>
+          <ul id="objects" class="objlist"><li class="empty">Mostre um objeto para a câmera.</li></ul>
+          <p class="note">
+            Segure qualquer objeto parado em frente à câmera por um instante: a IA identifica sozinha. Objetos comuns
+            também são marcados ao vivo.
+          </p>
+        </section>
+
+        <section class="block ai">
+          <header class="block-head">
+            <h2>Análise da IA</h2>
+            <span class="badge" id="aiModel">IA</span>
+          </header>
+          <p id="aiText" class="ai-text muted" aria-live="polite">
+            Mostre um objeto ou clique em Analisar cena para uma descrição do que a câmera vê.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      Rosto e mãos: <a href="https://ai.google.dev/edge/mediapipe" target="_blank" rel="noopener">MediaPipe</a>, no
+      navegador. Objetos e cena: <a href="https://ai.google.dev/gemini-api" target="_blank" rel="noopener">Gemini</a>.
+      Nenhum vídeo é armazenado.
+    </footer>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="/hero.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

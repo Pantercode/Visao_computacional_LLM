@@ -1,0 +1,8 @@
+.env
+.env.*
+python/
+.vscode/
+.mcp.json
+node_modules/
+dev-server.mjs
+docs/

@@ -1,0 +1,252 @@
+:root {
+  --night: #0f151c;
+  --panel: #151d26;
+  --rule: #25303c;
+  --text: #e4eaf0;
+  --muted: #8494a4;
+  --optic: #8ccfff;
+  --optic-ink: #08131d;
+  --signal: #ff4d4d;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 15px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--optic); text-underline-offset: 2px; }
+
+h1, h2, p { margin: 0; }
+
+:focus-visible { outline: 2px solid var(--optic); outline-offset: 2px; }
+
+/* ---------- Barra superior ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 18px clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.title { display: flex; align-items: center; gap: 14px; }
+.title h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.title p { color: var(--muted); font-size: 13px; }
+
+.logo { width: 30px; height: 30px; flex: none; }
+.logo circle { fill: none; stroke: var(--optic); stroke-width: 2; }
+.logo .core { fill: var(--optic); stroke: none; }
+
+.status { display: flex; gap: 28px; margin: 0; }
+.status div { display: grid; gap: 1px; }
+.status dt { color: var(--muted); font-size: 12px; }
+.status dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* ---------- Layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 0;
+  min-height: calc(100vh - 120px);
+}
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.stage { padding: 20px clamp(16px, 3vw, 36px); min-width: 0; }
+
+/* Proporção 16:9 até a câmera ligar; depois o app.js usa a proporção real do vídeo
+   (no celular em pé a câmera costuma entregar vídeo vertical). */
+.viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  max-height: 82svh;
+  margin-inline: auto;
+  background: #05080b;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.viewport video { display: none; }
+.viewport canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Tela inicial ---------- */
+
+.intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(24px, 6vw, 72px);
+  background: radial-gradient(ellipse at 75% 50%, rgba(140, 207, 255, 0.08), transparent 55%), #05080b;
+}
+.intro.hidden { display: none; }
+.intro h2 { font-size: clamp(24px, 3.2vw, 38px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; max-width: 16ch; }
+.intro p { color: var(--muted); max-width: 40ch; }
+.intro strong { color: var(--text); font-weight: 500; }
+.intro .hint { font-size: 13px; min-height: 1.5em; }
+
+/* Animação 3D atrás do texto, com um véu escuro à esquerda para manter a leitura. */
+.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 7, 13, 0.92) 0%, rgba(4, 7, 13, 0.6) 38%, rgba(4, 7, 13, 0) 62%);
+}
+.intro > :not(canvas) { position: relative; z-index: 2; }
+
+/* ---------- Botões ---------- */
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+.grow { flex: 1; }
+
+.btn {
+  font: 500 14px var(--font);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn:hover:not(:disabled) { background: var(--panel); }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn.toggle[aria-pressed="true"] { color: var(--optic); border-color: rgba(140, 207, 255, 0.45); }
+.btn.primary { background: var(--optic); color: var(--optic-ink); border-color: var(--optic); font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: #a9dcff; }
+
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); }
+.btn.recording { border-color: var(--signal); color: var(--signal); }
+.btn.recording .rec-dot { animation: rec 1s steps(1) infinite; }
+@keyframes rec { 50% { opacity: 0.2; } }
+
+/* ---------- Registro ---------- */
+
+.log { margin-top: 22px; }
+.log h2, .block h2 { font-size: 13px; font-weight: 500; color: var(--muted); }
+.log ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 168px;
+  overflow: auto;
+  border-top: 1px solid var(--rule);
+}
+.log li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.log time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log li.empty { display: block; color: var(--muted); }
+
+/* ---------- Leituras (coluna direita) ---------- */
+
+.readouts { background: var(--panel); border-left: 1px solid var(--rule); }
+@media (max-width: 1040px) { .readouts { border-left: 0; border-top: 1px solid var(--rule); } }
+
+.block { padding: 18px 22px; border-bottom: 1px solid var(--rule); }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.value-lg { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+
+.timeline { display: block; width: 100%; height: 72px; }
+
+.legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend .sw { width: 10px; height: 2px; border-radius: 1px; }
+.legend .pct { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.pose-grid { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+.reticle { width: 120px; height: 120px; }
+
+.rows { margin: 0; display: grid; gap: 6px; }
+.rows.two { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+.rows div { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.rows dt { color: var(--muted); }
+.rows dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+#alert.warn { color: var(--signal); }
+
+.objlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+.objlist li { display: grid; gap: 1px; padding-left: 10px; border-left: 2px solid var(--optic); font-size: 14px; }
+.objlist li.live { border-left-color: rgba(255, 255, 255, 0.5); }
+.objlist li.empty { border: 0; padding: 0; color: var(--muted); }
+.objlist strong { font-weight: 500; }
+.objlist span { color: var(--muted); font-size: 13px; }
+.note { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.badge { font-size: 12px; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 6px; }
+
+.ai-text { font-size: 15px; line-height: 1.6; max-width: 60ch; }
+.ai-text.loading { color: var(--muted); }
+.ai-text.loading::after { content: ""; display: inline-block; width: 6px; height: 1em; margin-left: 4px; vertical-align: -2px; background: var(--optic); animation: rec 1s steps(1) infinite; }
+.muted { color: var(--muted); }
+
+.foot { padding: 16px clamp(16px, 3vw, 36px) 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
+
+/* ---------- Responsivo ---------- */
+
+/* Tablet: painel de leituras abaixo do vídeo, em duas colunas. */
+@media (min-width: 640px) and (max-width: 1040px) {
+  .readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); }
+  .readouts .block { background: var(--panel); border-bottom: 0; }
+  .readouts .block.ai { grid-column: 1 / -1; }
+}
+
+/* Celular. */
+@media (max-width: 720px) {
+  .bar { gap: 12px; padding-block: 14px; }
+  .title h1 { font-size: 16px; }
+  .title p { font-size: 12px; }
+  .status { gap: 20px; }
+  .stage { padding-top: 14px; }
+
+  /* Antes de ligar a câmera, a abertura precisa de altura para o texto e o botão. */
+  .viewport:not(.live) { aspect-ratio: 4 / 5; max-height: 72svh; }
+  .intro { align-content: end; padding: 24px 20px 28px; }
+  .intro::before { background: linear-gradient(0deg, rgba(4, 7, 13, 0.92) 0%, rgba(4, 7, 13, 0.55) 45%, rgba(4, 7, 13, 0.1) 75%); }
+
+  /* Botões em grade: todos visíveis, sem rolagem lateral. */
+  .toolbar { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+  .toolbar .grow { display: none; }
+  .toolbar .btn { justify-content: center; }
+  #btnAi { grid-column: 1 / -1; }
+
+  .block { padding: 16px 18px; }
+  .log li { grid-template-columns: 68px 1fr; }
+}
+
+@media (max-width: 380px) {
+  .rows.two { grid-template-columns: 1fr; }
+  .pose-grid { grid-template-columns: 96px 1fr; gap: 14px; }
+  .reticle { width: 96px; height: 96px; }
+}
+
+/* Telas de toque: alvos de pelo menos 44 px. */
+@media (pointer: coarse) {
+  .btn { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}

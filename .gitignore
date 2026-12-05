@@ -1,0 +1,15 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+.venv/
+python/models/
+python/gravacoes/
+python/teste.png
+__pycache__/
+*.log
+
+.vercel
+.env*
+!.env.example

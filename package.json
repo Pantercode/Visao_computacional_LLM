@@ -1,0 +1,13 @@
+{
+  "name": "visao-computacional-llm",
+  "version": "1.0.0",
+  "description": "Webcam + visão computacional no navegador (MediaPipe) + identificação de objetos com Gemini. Pronto para Vercel.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
