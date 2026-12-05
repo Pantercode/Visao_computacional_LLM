@@ -1,5 +1,5 @@
 /**
- * Leitura facial em tempo real. Toda a visão computacional roda aqui, no navegador
+ * Leitor de Expressões. Toda a visão computacional roda aqui, no navegador
  * (WebAssembly + GPU via MediaPipe); o vídeo nunca sai do computador da pessoa.
  *
  *   - Face Landmarker: 478 pontos do rosto + 52 "blendshapes" (ativação dos músculos) + pose 3D
@@ -1209,7 +1209,7 @@ function toggleRecord() {
   rec.ondataavailable = (e) => e.data.size && state.chunks.push(e.data);
   rec.onstop = () => {
     const type = rec.mimeType || "video/webm";
-    download(new Blob(state.chunks, { type }), `leitura-${stamp()}.${type.includes("mp4") ? "mp4" : "webm"}`);
+    download(new Blob(state.chunks, { type }), `leitor-de-expressoes-${stamp()}.${type.includes("mp4") ? "mp4" : "webm"}`);
     state.recorder = null;
     $("btnRec").classList.remove("recording");
     $("recLabel").textContent = "Gravar";
@@ -1225,7 +1225,7 @@ function toggleRecord() {
 
 /** Baixa um PNG do quadro atual com as anotações. */
 function snapshot() {
-  canvas.toBlob((blob) => blob && download(blob, `leitura-${stamp()}.png`), "image/png");
+  canvas.toBlob((blob) => blob && download(blob, `leitor-de-expressoes-${stamp()}.png`), "image/png");
   log("Foto salva");
 }
 

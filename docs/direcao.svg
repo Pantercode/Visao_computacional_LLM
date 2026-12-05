@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Como a direção do olhar é calculada a partir dos pontos do rosto">
+  <style>
+    .lbl { font: 500 14px 'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif; fill: #8ccfff; }
+    .t { font: 600 18px 'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif; fill: #e4eaf0; }
+    .d { font: 400 15px 'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif; fill: #8494a4; }
+    .code { font: 500 15px Consolas,'SFMono-Regular',Menlo,monospace; fill: #e4eaf0; white-space: pre; }
+  </style>
+  <rect width="1000" height="440" rx="14" fill="#0f151c"/>
+
+  <!-- Rosto -->
+  <g transform="translate(60 40)">
+    <ellipse cx="160" cy="180" rx="118" ry="150" fill="#151d26" stroke="#e4eaf0" stroke-opacity=".45" stroke-width="1.4"/>
+    <path d="M100 128 q22 -14 44 0 M176 128 q22 -14 44 0" fill="none" stroke="#e4eaf0" stroke-opacity=".5" stroke-width="1.4"/>
+    <ellipse cx="122" cy="146" rx="24" ry="11" fill="none" stroke="#e4eaf0" stroke-opacity=".5"/>
+    <ellipse cx="198" cy="146" rx="24" ry="11" fill="none" stroke="#e4eaf0" stroke-opacity=".5"/>
+    <circle cx="128" cy="146" r="6" fill="#8ccfff"/><circle cx="204" cy="146" r="6" fill="#8ccfff"/>
+    <path d="M122 250 q38 22 76 0" fill="none" stroke="#e4eaf0" stroke-opacity=".5" stroke-width="1.4"/>
+
+    <!-- medidas -->
+    <line x1="42" y1="190" x2="278" y2="190" stroke="#8ccfff" stroke-opacity=".5" stroke-dasharray="5 5"/>
+    <line x1="160" y1="30" x2="160" y2="330" stroke="#8ccfff" stroke-opacity=".5" stroke-dasharray="5 5"/>
+
+    <g fill="#ff4d4d">
+      <circle cx="176" cy="196" r="6"/>
+      <circle cx="42" cy="190" r="5"/><circle cx="278" cy="190" r="5"/>
+      <circle cx="160" cy="30" r="5"/><circle cx="160" cy="330" r="5"/>
+    </g>
+    <text class="lbl" x="188" y="218">nariz (1)</text>
+    <text class="lbl" x="-6" y="176">234</text>
+    <text class="lbl" x="284" y="176">454</text>
+    <text class="lbl" x="172" y="26">testa (10)</text>
+    <text class="lbl" x="172" y="352">queixo (152)</text>
+    <text class="lbl" x="96" y="126" text-anchor="end">íris (468)</text>
+  </g>
+
+  <!-- Explicação -->
+  <g transform="translate(470 70)">
+    <text class="t" x="0" y="0">1. Medir</text>
+    <text class="code" x="0" y="32">giro     = nariz entre 234 e 454</text>
+    <text class="code" x="0" y="56">elevação = nariz entre testa e queixo</text>
+    <text class="code" x="0" y="80">olhos    = íris dentro do olho</text>
+
+    <text class="t" x="0" y="130">2. Comparar com a calibração</text>
+    <text class="d" x="0" y="158">Cada medida menos a média do seu rosto neutro,</text>
+    <text class="d" x="0" y="180">então funciona com a câmera em qualquer ângulo.</text>
+
+    <text class="t" x="0" y="230">3. Decidir e estabilizar</text>
+    <text class="d" x="0" y="258">Passou do limiar? Esquerda, direita, cima ou baixo.</text>
+    <text class="d" x="0" y="280">O valor precisa se manter por 450 ms antes de</text>
+    <text class="d" x="0" y="302">ser falado, para não piscar entre direções.</text>
+  </g>
+</svg>

@@ -1,71 +1,84 @@
 <div align="center">
 
-# Leitura facial em tempo real
+<img src="docs/banner.svg" alt="Leitor de Expressões: expressão, olhar, gestos e objetos lidos pela webcam" width="100%" />
 
-**Visão computacional com webcam: expressão, direção do olhar, gestos das mãos e identificação de qualquer objeto.**
+<br/>
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-f7df1e?logo=javascript&logoColor=000)
-![Python](https://img.shields.io/badge/Python-3.10+-3776ab?logo=python&logoColor=fff)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-1.3-0097a7?logo=google&logoColor=fff)
-![OpenCV](https://img.shields.io/badge/OpenCV-5-5c3ee8?logo=opencv&logoColor=fff)
-![Gemini](https://img.shields.io/badge/Gemini-Flash--Lite-8e75b2?logo=googlegemini&logoColor=fff)
-![Three.js](https://img.shields.io/badge/Three.js-0.187-000?logo=threedotjs&logoColor=fff)
-![Vercel](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel&logoColor=fff)
+[![Abrir o site](https://img.shields.io/badge/▶_Abrir_o_site-leitor--de--expressoes.vercel.app-8ccfff?style=for-the-badge&labelColor=0f151c)](https://leitor-de-expressoes.vercel.app)
 
-<img src="docs/abertura.png" alt="Tela de abertura: título à esquerda e um giroscópio 3D azul animado à direita" width="860" />
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=000)
+![Python](https://img.shields.io/badge/Python_3.10+-3776ab?style=flat-square&logo=python&logoColor=fff)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-0097a7?style=flat-square&logo=google&logoColor=fff)
+![OpenCV](https://img.shields.io/badge/OpenCV-5c3ee8?style=flat-square&logo=opencv&logoColor=fff)
+![Gemini](https://img.shields.io/badge/Gemini-8e75b2?style=flat-square&logo=googlegemini&logoColor=fff)
+![Three.js](https://img.shields.io/badge/Three.js-000?style=flat-square&logo=threedotjs&logoColor=fff)
+![Vercel](https://img.shields.io/badge/Vercel-000?style=flat-square&logo=vercel&logoColor=fff)
 
 </div>
 
----
+<table>
+  <tr>
+    <td width="72%"><img src="docs/abertura.png" alt="Leitor de Expressões no computador: tela de abertura com giroscópio 3D azul e painel de leituras" /></td>
+    <td width="28%"><img src="docs/celular.png" alt="Leitor de Expressões no celular: abertura com botão Ativar câmera e botões em grade" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>💻 Computador</sub></td>
+    <td align="center"><sub>📱 Celular</sub></td>
+  </tr>
+</table>
 
-## Duas versões, mesma análise
+## ✨ O que ele faz
 
-| | 🌐 **Site** | 🐍 **Python** |
-| --- | --- | --- |
-| Onde roda | Navegador (computador, tablet ou celular) | Desktop (janela OpenCV) |
-| Visão computacional | MediaPipe Tasks (WebAssembly + GPU) | MediaPipe Tasks (CPU) |
-| Identificação de objetos | Gemini via `/api/analyze` (chave no servidor) | Gemini direto do programa |
-| Voz | Web Speech API | pyttsx3 |
-| Gravação | Vídeo `.webm` e foto `.png` | Vídeo `.mp4` e foto `.png` |
-| Código | [public/app.js](public/app.js) | [python/visao.py](python/visao.py) |
+<img src="docs/recursos.svg" alt="Recursos: expressão, olhar, mãos e gestos, qualquer objeto, calibração, voz, gravação e foto, responsivo" width="100%" />
 
-## O que ele faz
+<details>
+<summary><b>Ver detalhes de cada recurso</b></summary>
 
 | Recurso | Como funciona |
 | --- | --- |
-| 😀 **Expressão** | Alegre, triste, surpreso, bravo ou neutro, a partir de 52 *blendshapes* (músculos do rosto), comparados com o seu rosto neutro |
-| 👀 **Direção do olhar** | Esquerda, direita, cima, baixo ou frente. Cabeça (em graus) e olhos (posição da íris) medidos separadamente |
-| ✋ **Mãos** | 21 pontos por mão, pontos vermelhos e linhas brancas finas. Gestos: mão aberta, punho, paz, joinha, apontando, rock, hang loose e contagem de dedos |
-| 📦 **Objetos** | 80 categorias comuns marcadas ao vivo e **qualquer objeto** (caixa, chave, caneca…) identificado pelo Gemini quando você o segura parado em frente à câmera |
-| 📊 **Extras** | Piscadas por minuto, alerta de olhos fechados, % de atenção, vários rostos, gráfico de expressão e registro de eventos |
-| 🔊 **Voz** | Avisos falados em português ("Você está olhando para a esquerda") |
-| 🎯 **Calibração** | Anel animado em volta do rosto mede a sua expressão neutra no início (tecla `C` refaz) |
-| 📱 **Responsivo** | Layout para celular, tablet e desktop. No celular a área da câmera segue o vídeo vertical |
+| 😀 **Expressão** | 52 *blendshapes* (músculos do rosto) comparados com o seu rosto neutro, suavizados ao longo do tempo |
+| 👀 **Olhar** | Cabeça (em graus) e olhos (posição da íris) medidos separadamente |
+| ✋ **Mãos** | 21 pontos por mão. Pontos vermelhos e linhas brancas finas. Gestos por regras de distância entre os dedos |
+| 📦 **Objetos** | 80 categorias comuns marcadas ao vivo e **qualquer objeto** (caixa, chave, caneca…) identificado pelo Gemini |
+| 🎯 **Calibração** | Anel animado em volta do rosto. Tecla `C` refaz |
+| 📊 **Extras** | Piscadas por minuto, alerta de olhos fechados, % de atenção, vários rostos, gráfico e registro de eventos |
 
-## Como funciona
+</details>
+
+## 🧭 Como a direção do olhar é calculada
+
+<img src="docs/direcao.svg" alt="Diagrama: pontos do nariz, bochechas, testa, queixo e íris usados para medir giro, elevação e olhos" width="100%" />
+
+## ⚙️ Arquitetura
 
 ```mermaid
 flowchart LR
-    subgraph Local["💻 No seu dispositivo (o vídeo nunca sai daqui)"]
-        CAM[Webcam] --> MP[MediaPipe<br/>rosto · mãos · objetos]
+    subgraph Local["💻 No seu dispositivo · o vídeo nunca sai daqui"]
+        CAM([📷 Webcam]) --> MP[MediaPipe<br/>rosto · mãos · objetos]
         MP --> AN[Análise<br/>expressão · olhar · gestos]
-        AN --> UI[Tela + painel + voz]
+        AN --> UI([🖥️ Tela · painel · 🔊 voz])
         MP --> W{Imagem parada<br/>e cena nova?}
     end
-    W -- "1 foto reduzida (640 px)" --> API[api/analyze.js<br/>Vercel]
-    API --> G[(Gemini<br/>Flash-Lite)]
-    G -- "JSON: nome, detalhe,<br/>caixa de cada objeto" --> API
+    W -- "1 foto de 640 px" --> API[api/analyze.js<br/>▲ Vercel]
+    API --> G[(✦ Gemini<br/>Flash-Lite)]
+    G -- "JSON: nome, detalhe e<br/>caixa de cada objeto" --> API
     API --> UI
+
+    classDef local fill:#151d26,stroke:#8ccfff,color:#e4eaf0
+    classDef cloud fill:#1a1530,stroke:#8e75b2,color:#e4eaf0
+    class CAM,MP,AN,UI,W local
+    class API,G cloud
 ```
 
-### Por quadro de vídeo
+<details>
+<summary><b>O que acontece em cada quadro de vídeo</b></summary>
 
 ```mermaid
 sequenceDiagram
-    participant V as Vídeo
-    participant D as Detectores
-    participant A as Análise
-    participant R as Desenho
+    participant V as 📷 Vídeo
+    participant D as 🧠 Detectores
+    participant A as 📐 Análise
+    participant R as 🎨 Desenho
     V->>D: quadro novo
     D->>A: 478 pontos do rosto + blendshapes, mãos, objetos
     A->>A: compara com o rosto calibrado e estabiliza (450 ms)
@@ -74,118 +87,118 @@ sequenceDiagram
     Note over A: mudou de verdade? fala e registra
 ```
 
-### Como a direção é calculada
+</details>
 
-```text
-        testa (10)                yaw   = posição do nariz entre as bochechas
-           │                      pitch = posição do nariz entre testa e queixo
- (234) ── nariz (1) ── (454)      olhos = posição da íris dentro de cada olho
-           │
-       queixo (152)               tudo menos a média da calibração → limiar → direção
-```
+## 🌐 Site ou 🐍 Python
 
-## Segurança e privacidade
-
-- 🔒 O **vídeo é processado no navegador**. Só uma foto vai para a IA, quando você mostra algo ou pede uma análise.
-- 🔑 A chave do Gemini fica **só no servidor** (variável de ambiente), nunca no código do site nem no Git.
-- 🛡️ A API tem limite por IP, tamanho máximo de imagem, origem permitida opcional e filtro do contexto enviado ao prompt.
-- 🙅 O prompt proíbe identificar a pessoa ou inferir atributos sensíveis.
-
-## Economia de tokens do Gemini
-
-| Regra | Valor padrão | Onde mudar |
+| | 🌐 **Site** | 🐍 **Python** |
 | --- | --- | --- |
-| Modelo mais barato primeiro | `gemini-3.5-flash-lite` → `3.6-flash` → `3.8-flash` | `GEMINI_MODEL` |
+| Onde roda | Navegador (computador, tablet, celular) | Desktop (janela OpenCV) |
+| Visão computacional | MediaPipe Tasks (WebAssembly + GPU) | MediaPipe Tasks (CPU) |
+| Identificação de objetos | Gemini via `/api/analyze` (chave no servidor) | Gemini direto do programa |
+| Voz | Web Speech API | pyttsx3 |
+| Gravação | `.webm` + `.png` | `.mp4` + `.png` |
+| Código | [public/app.js](public/app.js) | [python/visao.py](python/visao.py) |
+
+## 🔒 Privacidade e segurança
+
+| | |
+| :---: | --- |
+| 🎥 | O **vídeo é processado no seu dispositivo**. Só uma foto vai para a IA, quando você mostra algo ou pede uma análise |
+| 🔑 | A chave do Gemini fica **só no servidor**, nunca no código do site nem no Git |
+| 🛡️ | Limite por IP, tamanho máximo de imagem, origem permitida e filtro do contexto enviado à IA |
+| 🙅 | A IA é instruída a não identificar a pessoa nem inferir atributos sensíveis |
+
+## 💸 Economia de tokens
+
+> Cada análise gasta cerca de **800 tokens**. O consumo de cada chamada aparece no log do servidor.
+
+| Regra | Padrão | Onde mudar |
+| --- | --- | --- |
+| Modelo mais barato primeiro | `flash-lite` → `3.6-flash` → `3.8-flash` | `GEMINI_MODEL` |
 | Raciocínio | `MINIMAL` | `GEMINI_THINKING` |
-| Tamanho máximo da resposta | 600 tokens | `GEMINI_MAX_OUTPUT_TOKENS` |
-| Resolução da imagem para a IA | média | `GEMINI_MEDIA_RESOLUTION` |
+| Resposta máxima | 600 tokens | `GEMINI_MAX_OUTPUT_TOKENS` |
+| Resolução da imagem | média | `GEMINI_MEDIA_RESOLUTION` |
 | Foto enviada | 640 px, JPEG 80% | `CFG.aiImageWidth` |
-| Identificações automáticas | no máximo 4 por minuto, 10 s entre elas | `CFG.autoPerMinute`, `CFG.autoObjectCooldownMs` |
-| Chamadas por visitante | 8 por minuto | `RATE_LIMIT_PER_MINUTE` |
+| Identificação automática | máx. 4/min, 10 s entre elas | `CFG.autoPerMinute` |
+| Por visitante | 8 análises/min | `RATE_LIMIT_PER_MINUTE` |
 
-Na prática, cada análise gasta cerca de **800 tokens**. O consumo de cada chamada aparece no log do servidor.
+## 🚀 Começar
 
-## Começar
-
-### 1. Chave do Gemini
-
-Crie em [aistudio.google.com/apikey](https://aistudio.google.com/apikey) e coloque no arquivo `.env` na raiz (ele não vai para o Git):
+**1. Chave do Gemini.** Crie em [aistudio.google.com/apikey](https://aistudio.google.com/apikey) e coloque no `.env` da raiz (ele não vai para o Git):
 
 ```bash
-cp .env.example .env    # Windows: copy .env.example .env
-# edite:  GEMINI_API_KEY=sua-chave
+cp .env.example .env        # Windows: copy .env.example .env
+# GEMINI_API_KEY=sua-chave
 ```
 
-### 2a. Site local
-
-Requisito: Node.js 20 ou mais novo (sem dependências para instalar).
+<table>
+<tr>
+<th>🌐 Site (Node.js 20+)</th>
+<th>🐍 Python (3.10+)</th>
+</tr>
+<tr>
+<td>
 
 ```bash
 npm run dev
 ```
 
-Abra **<http://localhost:3000>** e clique em **Ativar câmera**.
+Abra <http://localhost:3000> e clique em **Ativar câmera**.
 
-> ⚠️ Não abra o `index.html` com dois cliques: a câmera só funciona pelo servidor (ou HTTPS).
-> Em máquinas sem GPU estável, use `http://localhost:3000/?cpu`.
+Sem GPU estável? Use `/?cpu` na URL.
 
-### 2b. Versão Python
-
-Requisito: Python 3.10 ou mais novo.
+</td>
+<td>
 
 ```bash
 cd python
 python -m venv .venv
-.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 python visao.py
 ```
 
-| Opção | Efeito |
-| --- | --- |
-| `--camera 1` | Usa outra webcam |
-| `--image foto.png` | Testa com uma imagem no lugar da câmera |
-| `--no-ai` | Desliga o Gemini |
+Opções: `--camera 1` · `--image foto.png` · `--no-ai`
 
-Os modelos do MediaPipe são baixados na primeira execução para `python/models/`. Vídeos e fotos ficam em `python/gravacoes/`.
+</td>
+</tr>
+</table>
 
-## Publicar no Vercel
+> [!WARNING]
+> Não abra o `index.html` com dois cliques: a câmera só funciona pelo servidor (ou HTTPS).
 
-1. Suba o repositório para o GitHub.
-2. Em [vercel.com](https://vercel.com) → **Add New… → Project**, importe o repositório (preset **Other**, sem build).
-3. Em **Settings → Environment Variables**:
+## ▲ Publicar no Vercel
 
-   | Variável | Obrigatória | Para quê |
-   | --- | --- | --- |
-   | `GEMINI_API_KEY` | ✅ | Sua chave do Gemini |
-   | `ALLOWED_ORIGIN` | recomendada | URL do site (ex.: `https://seu-projeto.vercel.app`): impede outros sites de usarem sua API |
-   | `RATE_LIMIT_PER_MINUTE` | | Análises por minuto por visitante (padrão 8) |
-   | `GEMINI_MODEL` | | Ordem de tentativa dos modelos |
-   | `GEMINI_THINKING`, `GEMINI_MAX_OUTPUT_TOKENS`, `GEMINI_MEDIA_RESOLUTION` | | Ajustes de custo (tabela acima) |
+```bash
+npx vercel link
+npx vercel env add GEMINI_API_KEY production
+npx vercel deploy --prod
+```
 
-4. Faça o deploy. A câmera exige HTTPS, que o Vercel já fornece.
+| Variável | | Para quê |
+| --- | :---: | --- |
+| `GEMINI_API_KEY` | ✅ | Sua chave do Gemini |
+| `ALLOWED_ORIGIN` | ⭐ | URL do site: impede outros sites de usarem sua API |
+| `RATE_LIMIT_PER_MINUTE` | | Análises por minuto por visitante (padrão 8) |
+| `GEMINI_MODEL` · `GEMINI_THINKING` · `GEMINI_MAX_OUTPUT_TOKENS` · `GEMINI_MEDIA_RESOLUTION` | | Ajustes de custo |
 
-Pela linha de comando: `npx vercel env add GEMINI_API_KEY production` e depois `npx vercel deploy --prod`.
+> [!TIP]
+> Site público tem custo: defina limites de uso e de cobrança no Google AI Studio.
 
-> 💸 **Site público tem custo.** Defina limites de uso e de cobrança no Google AI Studio / Google Cloud.
+## ⌨️ Atalhos
 
-## Atalhos
+| | | | |
+| :---: | --- | :---: | --- |
+| <kbd>I</kbd> | Identificar objetos | <kbd>C</kbd> | Recalibrar |
+| <kbd>Espaço</kbd> | Analisar a cena | <kbd>H</kbd> | Mãos |
+| <kbd>A</kbd> | Identificação automática | <kbd>V</kbd> | Voz |
+| <kbd>R</kbd> | Gravar / parar | <kbd>F</kbd> | Foto |
+| <kbd>Q</kbd> / <kbd>Esc</kbd> | Sair (Python) | | |
 
-| Tecla | Ação |
-| :---: | --- |
-| `I` | Identificar os objetos agora |
-| `Espaço` | Analisar a cena |
-| `A` | Ligar/desligar a identificação automática |
-| `C` | Recalibrar (olhe para a câmera com o rosto neutro) |
-| `H` | Leitura das mãos |
-| `V` | Voz |
-| `R` | Gravar / parar |
-| `F` | Foto |
-| `Q` / `Esc` | Sair (Python) |
+## 🎛️ Ajustes finos
 
-## Ajustes finos
-
-As sensibilidades ficam no objeto `CFG` no topo de [public/app.js](public/app.js) e de [python/visao.py](python/visao.py). Cada valor tem um comentário explicando o que faz. Por exemplo:
+Tudo fica no objeto `CFG` no topo de [public/app.js](public/app.js) e de [python/visao.py](python/visao.py), com um comentário em cada valor:
 
 ```js
 yawThreshold: 0.07,   // giro da cabeça para contar como esquerda/direita
@@ -193,28 +206,23 @@ emotionMin: 0.3,      // pontuação mínima para sair do "neutro"
 stableMs: 450,        // tempo que um novo valor precisa se manter antes de ser anunciado
 ```
 
-## Estrutura
+## 🗂️ Estrutura
 
 ```text
 📁 public/                 site estático
-   ├─ index.html          página (cabeçalho, câmera, botões, painel de leituras)
+   ├─ index.html          página
    ├─ style.css           visual e layout responsivo
-   ├─ app.js              visão computacional no navegador, desenho, voz, gravação, IA
-   └─ hero.js             giroscópio 3D da tela de abertura (Three.js)
-📁 api/
-   └─ analyze.js          função serverless: valida, limita e pede a análise ao Gemini
-📁 lib/
-   ├─ provider-gemini.js  chamada ao Gemini (troca de modelo, economia de tokens)
-   └─ provider-error.js   erro com mensagem segura para o visitante
-📁 python/
-   ├─ visao.py            versão desktop (OpenCV + MediaPipe + Gemini)
-   └─ requirements.txt
-📁 docs/                   imagens do README
-dev-server.mjs            servidor local (substitui o Vercel no desenvolvimento)
-vercel.json               configuração do deploy e cabeçalhos de segurança
+   ├─ app.js              visão computacional, desenho, voz, gravação e IA
+   └─ hero.js             giroscópio 3D da abertura (Three.js)
+📁 api/analyze.js          função serverless: valida, limita e chama o Gemini
+📁 lib/                    cliente do Gemini e erro com mensagem segura
+📁 python/visao.py         versão desktop (OpenCV + MediaPipe + Gemini)
+📁 docs/                   imagens deste README
+📄 dev-server.mjs          servidor local
+📄 vercel.json             deploy e cabeçalhos de segurança
 ```
 
-Todos os arquivos de código têm comentários explicando cada função, os cálculos de visão computacional e as decisões de segurança e de custo.
+> Todo o código é comentado: cada função, os cálculos de visão computacional e as decisões de segurança e de custo.
 
 ---
 

@@ -1,4 +1,4 @@
-"""Leitura facial em tempo real: versão Python (desktop).
+"""Leitor de Expressões: versão Python (desktop).
 
 Mesma ideia do site, rodando com OpenCV + MediaPipe no seu computador:
 - rosto: 478 pontos, expressão (alegre/triste/surpreso/bravo/neutro), direção do olhar, piscadas
@@ -853,7 +853,7 @@ class App:
         def rule(yy):
             cv2.line(p, (0, yy), (pw, yy), RULE, 1)
 
-        txt.add((X(x), y), "Leitura facial", 18, TEXT, True)
+        txt.add((X(x), y), "Leitor de Expressões", 18, TEXT, True)
         txt.add((X(right), y + 4), f"{self.fps:.0f} fps · {self.latency:.0f} ms", 12, MUTED, anchor="ra")
         y += 40
         rule(y)
@@ -975,7 +975,7 @@ class App:
             self.event("Gravação salva", "Gravação salva.")
             return
         OUTPUT_DIR.mkdir(exist_ok=True)
-        path = OUTPUT_DIR / f"leitura-{datetime.now():%Y-%m-%d-%H-%M-%S}.mp4"
+        path = OUTPUT_DIR / f"leitor-de-expressoes-{datetime.now():%Y-%m-%d-%H-%M-%S}.mp4"
         self.writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), 20, size)
         self.rec_started = time.monotonic()
         self.event(f"Gravando em {path.name}", "Gravando.")
@@ -997,7 +997,7 @@ class App:
             self.toggle_record((canvas.shape[1], canvas.shape[0]))
         elif k == "f":
             OUTPUT_DIR.mkdir(exist_ok=True)
-            path = OUTPUT_DIR / f"leitura-{datetime.now():%Y-%m-%d-%H-%M-%S}.png"
+            path = OUTPUT_DIR / f"leitor-de-expressoes-{datetime.now():%Y-%m-%d-%H-%M-%S}.png"
             cv2.imwrite(str(path), canvas)
             self.event(f"Foto salva: {path.name}")
         elif k == "i":
@@ -1043,7 +1043,7 @@ class App:
 
     def run(self):
         """Laço principal: lê, espelha, detecta, analisa, desenha e trata o teclado até sair."""
-        title = "Leitura facial em tempo real"
+        title = "Leitor de Expressões"
         cv2.namedWindow(title, cv2.WINDOW_NORMAL)
         self.event("Câmera ativada. Calibrando com o rosto neutro.", "Câmera ativada. Olhe para a câmera para eu calibrar.")
         last = time.monotonic()
@@ -1107,7 +1107,7 @@ class App:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Leitura facial em tempo real (Python + MediaPipe + Gemini)")
+    parser = argparse.ArgumentParser(description="Leitor de Expressões (Python + MediaPipe + Gemini)")
     parser.add_argument("--camera", type=int, default=0, help="índice da webcam (padrão 0)")
     parser.add_argument("--image", help="usa uma imagem no lugar da câmera (para testes)")
     parser.add_argument("--no-ai", action="store_true", help="desliga o Gemini")

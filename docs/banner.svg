@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Leitor de Expressões: expressão, olhar, gestos e objetos lidos pela webcam">
+  <defs>
+    <radialGradient id="glow" cx="0.78" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#2b5cff" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#1f47c9" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#04070d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ccfff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8ccfff" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="inside"><circle cx="930" cy="190" r="118"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="380" rx="14" fill="#04070d"/>
+  <rect width="1200" height="380" rx="14" fill="url(#glow)"/>
+
+  <!-- Texto -->
+  <g font-family="'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="64" y="160" fill="#e4eaf0" font-size="58" font-weight="600" letter-spacing="-1">Leitor de Expressões</text>
+    <text x="66" y="208" fill="#8494a4" font-size="22">Expressão, olhar, gestos e objetos lidos pela webcam,</text>
+    <text x="66" y="238" fill="#8494a4" font-size="22">em tempo real e direto no navegador.</text>
+    <g font-size="15" font-weight="500">
+      <rect x="66" y="276" width="118" height="34" rx="17" fill="none" stroke="#25303c"/>
+      <text x="125" y="298" fill="#8ccfff" text-anchor="middle">MediaPipe</text>
+      <rect x="196" y="276" width="92" height="34" rx="17" fill="none" stroke="#25303c"/>
+      <text x="242" y="298" fill="#8ccfff" text-anchor="middle">Gemini</text>
+      <rect x="300" y="276" width="92" height="34" rx="17" fill="none" stroke="#25303c"/>
+      <text x="346" y="298" fill="#8ccfff" text-anchor="middle">Python</text>
+      <rect x="404" y="276" width="96" height="34" rx="17" fill="none" stroke="#25303c"/>
+      <text x="452" y="298" fill="#8ccfff" text-anchor="middle">Three.js</text>
+    </g>
+  </g>
+
+  <!-- Anel de leitura (o mesmo da calibração do app) -->
+  <g transform="translate(930 190)">
+    <circle r="118" fill="none" stroke="#8ccfff" stroke-opacity="0.16" stroke-width="2"/>
+    <g stroke="#8ccfff" stroke-linecap="round">
+      <g stroke-opacity="0.85">
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(30)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(60)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(90)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(120)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(150)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(180)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(210)"/>
+      </g>
+      <g stroke-opacity="0.16">
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(240)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(270)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(300)"/>
+        <line x1="0" y1="-126" x2="0" y2="-138" stroke-width="1.6" transform="rotate(330)"/>
+      </g>
+    </g>
+    <!-- arco de progresso (~62%) -->
+    <path d="M0 -118 A118 118 0 1 1 -83.4 83.4" fill="none" stroke="#8ccfff" stroke-width="3.5" stroke-linecap="round" filter="url(#soft)"/>
+    <circle cx="-83.4" cy="83.4" r="5" fill="#eaf6ff" filter="url(#soft)"/>
+    <!-- arcos girando -->
+    <g fill="none" stroke="#8ccfff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
+      <g>
+        <path d="M0 -148 A148 148 0 0 1 77 -126"/>
+        <path d="M0 -148 A148 148 0 0 1 77 -126" transform="rotate(120)"/>
+        <path d="M0 -148 A148 148 0 0 1 77 -126" transform="rotate(240)"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M0 -104 A104 104 0 0 1 36 -98"/>
+        <path d="M0 -104 A104 104 0 0 1 36 -98" transform="rotate(120)"/>
+        <path d="M0 -104 A104 104 0 0 1 36 -98" transform="rotate(240)"/>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="5s" repeatCount="indefinite"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Rosto estilizado com pontos de referência -->
+  <g clip-path="url(#inside)">
+    <g fill="none" stroke="#e4eaf0" stroke-opacity="0.5" stroke-width="1.3">
+      <ellipse cx="930" cy="196" rx="62" ry="80"/>
+      <path d="M902 226 Q930 248 958 226"/>
+      <path d="M900 170 q12 -8 24 0 M936 170 q12 -8 24 0"/>
+    </g>
+    <g fill="#8ccfff">
+      <circle cx="912" cy="172" r="4"/><circle cx="948" cy="172" r="4"/>
+    </g>
+    <g fill="#ff4d4d">
+      <circle cx="930" cy="200" r="3.5"/><circle cx="868" cy="196" r="3"/><circle cx="992" cy="196" r="3"/>
+      <circle cx="930" cy="116" r="3"/><circle cx="930" cy="276" r="3"/>
+    </g>
+    <!-- linha de varredura -->
+    <g>
+      <rect x="812" y="-40" width="236" height="44" fill="url(#scan)"/>
+      <line x1="812" y1="4" x2="1048" y2="4" stroke="#c8ebff" stroke-opacity="0.85" stroke-width="1.2"/>
+      <animateTransform attributeName="transform" type="translate" values="0 72; 0 300; 0 72" dur="4s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>
